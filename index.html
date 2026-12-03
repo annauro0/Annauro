@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ANNAURO | Official Artist Website</title>
+
+<style>
+
+:root{
+--gold:#d4af37;
+--goldlight:#f6df9a;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI,sans-serif;
+}
+
+body{
+
+background:#000000;
+color:white;
+overflow-x:hidden;
+
+
+}
+
+
+/* HERO */
+
+.hero{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+position:relative;
+overflow:hidden;
+}
+
+.hero::before{
+content:"";
+position:absolute;
+inset:0;
+background:
+radial-gradient(circle at 20% 20%,
+rgba(255,215,120,.15),
+transparent 0%),
+
+radial-gradient(circle at 80% 20%,
+rgba(255,215,120,.12),
+transparent 0%),
+
+radial-gradient(circle at 50% 80%,
+rgba(255,215,120,.08),
+transparent 0%);
+animation:glow 12s linear infinite;
+}
+
+.hero::after{
+content:"";
+position:absolute;
+inset:0;
+
+background-image:
+radial-gradient(
+rgba(255,215,120,.7) 1px,
+transparent 1px);
+
+background-size:60px 60px;
+
+opacity:.25;
+
+animation:stars 40s linear infinite;
+}
+
+@keyframes stars{
+0%{background-position:0 0;}
+100%{background-position:0 1200px;}
+}
+
+@keyframes glow{
+0%{transform:translateY(0);}
+50%{transform:translateY(-25px);}
+100%{transform:translateY(0);}
+}
+
+.magic-orb{
+display:none;
+}
+
+
+
+@keyframes pulse{
+
+0%{
+transform:scale(1);
+opacity:.6;
+}
+
+50%{
+transform:scale(1.25);
+opacity:1;
+}
+
+100%{
+transform:scale(1);
+opacity:.6;
+}
+
+}
+
+.hero-content{
+
+position:relative;
+
+z-index:5;
+}
+
+.logo{
+
+font-size:clamp(3rem,8vw,7rem);
+
+letter-spacing:.3em;
+
+font-weight:900;
+
+color:var(--gold);
+
+text-shadow:
+0 0 20px rgba(212,175,55,.5);
+
+}
+
+.subtitle{
+margin-top:20px;
+letter-spacing:.15em;
+}
+
+.genre{
+color:var(--goldlight);
+margin-top:15px;
+}
+
+/* RELEASES */
+
+section{
+padding:80px 8%;
+}
+
+.section-title{
+text-align:center;
+font-size:2rem;
+margin-bottom:50px;
+color:var(--gold);
+}
+
+.release-grid{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(320px,1fr));
+
+gap:40px;
+}
+
+.release{
+
+position:relative;
+
+overflow:hidden;
+
+border-radius:25px;
+
+background:#111;
+
+border:1px solid rgba(212,175,55,.25);
+
+transition:.5s;
+}
+
+.release:hover{
+
+transform:
+translateY(-10px)
+scale(1.03);
+
+box-shadow:
+0 0 40px rgba(212,175,55,.3);
+}
+
+.release img{
+
+width:100%;
+aspect-ratio:1/1;
+object-fit:cover;
+
+transition:1s;
+}
+
+.release:hover img{
+transform:scale(1.08);
+}
+
+.release-content{
+padding:25px;
+text-align:center;
+}
+
+.release-content h3{
+color:var(--goldlight);
+margin-bottom:10px;
+}
+
+.genre-badge{
+
+display:inline-block;
+
+padding:8px 15px;
+
+border-radius:20px;
+
+border:1px solid var(--gold);
+
+margin-bottom:15px;
+
+font-size:.8rem;
+}
+
+.play-btn{
+
+padding:14px 30px;
+
+background:var(--gold);
+
+color:black;
+
+border:none;
+
+border-radius:30px;
+
+cursor:pointer;
+
+font-weight:bold;
+}
+
+.play-btn:hover{
+
+box-shadow:
+0 0 25px rgba(212,175,55,.5);
+}
+
+/* SOCIAL */
+
+.socials{
+
+text-align:center;
+padding:60px 20px;
+}
+
+.socials a{
+
+padding:14px 25px;
+
+border-radius:30px;
+
+border:1px solid var(--gold);
+
+text-decoration:none;
+
+color:var(--goldlight);
+}
+
+.equipment-box{
+
+max-width:900px;
+
+margin:35px auto;
+
+padding:25px 30px;
+
+background:#000;
+
+border:2px solid #d4af37;
+
+border-radius:20px;
+
+color:#f6df9a;
+
+font-size:1.1rem;
+
+line-height:1.9;
+
+text-align:center;
+
+font-weight:600;
+
+box-shadow:
+0 0 25px rgba(212,175,55,.25);
+
+}
+
+.equipment-image{
+
+margin-top:40px;
+
+text-align:center;
+
+}
+
+.equipment-image img{
+
+width:100%;
+
+max-width:900px;
+
+border-radius:25px;
+
+border:2px solid #d4af37;
+
+box-shadow:
+0 0 30px rgba(212,175,55,.3);
+
+transition:.5s;
+
+}
+
+.equipment-image img:hover{
+
+transform:scale(1.02);
+
+box-shadow:
+0 0 50px rgba(212,175,55,.6);
+
+}
+footer{
+
+padding:40px;
+
+text-align:center;
+
+border-top:1px solid #222;
+
+color:#999;
+}
+.bio{
+max-width:900px;
+margin:35px auto 0 auto;
+padding:25px 30px;
+background:linear-gradient(
+180deg,
+rgba(212,175,55,.08),
+rgba(0,0,0,.25)
+);
+border:1px solid rgba(212,175,55,.25);
+border-radius:20px;
+color:#f6df9a;
+font-size:1.1rem;
+line-height:1.9;
+text-align:center;
+box-shadow:0 0 25px rgba(212,175,55,.15);
+backdrop-filter:blur(8px);
+}
+
+.socials a{
+display:inline-block;
+margin:10px;
+padding:14px 25px;
+border-radius:30px;
+border:1px solid var(--gold);
+text-decoration:none;
+color:var(--goldlight);
+transition:.3s;
+}
+
+.socials a:hover{
+background:var(--gold);
+color:black;
+box-shadow:0 0 25px rgba(212,175,55,.5);
+}
+
+.kontakt-box{
+
+max-width:700px;
+
+margin:auto;
+
+padding:30px;
+
+background:
+rgba(255,255,255,.03);
+
+border:1px solid
+rgba(212,175,55,.25);
+
+border-radius:25px;
+
+backdrop-filter:blur(10px);
+
+}
+
+.kontakt-box form{
+
+display:flex;
+
+flex-direction:column;
+
+gap:18px;
+
+}
+
+.kontakt-box input,
+.kontakt-box textarea{
+
+padding:15px;
+
+background:#111;
+
+border:1px solid #333;
+
+border-radius:12px;
+
+color:white;
+
+font-size:1rem;
+
+}
+
+.kontakt-box input:focus,
+.kontakt-box textarea:focus{
+
+outline:none;
+
+border-color:#d4af37;
+
+box-shadow:
+0 0 15px rgba(212,175,55,.25);
+
+}
+
+.kontakt-btn{
+
+padding:16px;
+
+border:none;
+
+border-radius:30px;
+
+background:#d4af37;
+
+color:black;
+
+font-weight:bold;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+.kontakt-btn:hover{
+
+transform:scale(1.03);
+
+box-shadow:
+0 0 25px rgba(212,175,55,.4);
+
+}
+.webradio-btn{
+
+display:inline-block;
+
+margin:20px 10px;
+
+padding:18px 40px;
+
+background:
+linear-gradient(
+135deg,
+#d4af37,
+#f6df9a
+);
+
+color:#000;
+
+font-weight:900;
+
+font-size:1.1rem;
+
+letter-spacing:3px;
+
+text-decoration:none;
+
+border-radius:50px;
+
+border:2px solid #f6df9a;
+
+box-shadow:
+0 0 20px rgba(212,175,55,.4);
+
+transition:.4s;
+
+animation:
+radioGlow 3s infinite ease-in-out;
+
+}
+
+.webradio-btn:hover{
+
+transform:
+scale(1.08);
+
+box-shadow:
+0 0 40px rgba(212,175,55,.8);
+
+}
+
+.webradio-btn:active{
+
+transform:
+scale(.96);
+
+background:#fff3c4;
+
+}
+.equipment-container{
+
+margin-top:30px;
+
+text-align:center;
+
+}
+
+.equipment-btn{
+
+display:inline-block;
+
+padding:18px 40px;
+
+background:
+linear-gradient(
+135deg,
+#000,
+#000
+);
+
+color:#000;
+
+font-weight:900;
+
+font-size:1rem;
+
+letter-spacing:3px;
+
+text-decoration:none;
+
+border-radius:50px;
+
+border:2px solid #f6df9a;
+
+transition:.4s;
+
+box-shadow:
+0 0 20px rgba(212,175,55,.35);
+
+animation:
+equipmentGlow 3s infinite ease-in-out;
+
+}
+
+.equipment-btn:hover{
+
+transform:
+translateY(-4px)
+scale(1.05);
+
+box-shadow:
+0 0 40px rgba(212,175,55,.7);
+
+}
+
+@keyframes equipmentGlow{
+
+0%{
+box-shadow:
+0 0 20px rgba(212,175,55,.35);
+}
+
+50%{
+box-shadow:
+0 0 45px rgba(212,175,55,.8);
+}
+
+100%{
+box-shadow:
+0 0 20px rgba(212,175,55,.35);
+}
+
+}
+.visitor-counter{
+margin-top:30px;
+text-align:center;
+}
+
+.counter-emblem{
+color:#d4af37;
+font-size:1.4rem;
+font-weight:900;
+letter-spacing:4px;
+margin-bottom:12px;
+text-shadow:0 0 20px rgba(212,175,55,.6);
+}
+
+.counter-text{
+display:inline-block;
+padding:12px 25px;
+border:1px solid #d4af37;
+border-radius:30px;
+background:rgba(212,175,55,.08);
+color:#f6df9a;
+font-weight:bold;
+box-shadow:0 0 20px rgba(212,175,55,.25);
+}
+.equipment-info{
+
+max-width:900px;
+
+margin:35px auto 0 auto;
+
+padding:30px;
+
+background:
+.equipment-info{
+
+max-width:900px;
+margin:35px auto 0 auto;
+
+padding:30px;
+
+background:#000000;
+
+border:2px solid #d4af37;
+
+border-radius:20px;
+
+color:#f6df9a;
+
+font-size:1.1rem;
+
+line-height:1.9;
+
+text-align:center;
+
+box-shadow:
+0 0 30px rgba(212,175,55,.25);
+
+}
+
+.release{
+
+opacity:0;
+
+transform:translateY(60px);
+
+animation:releaseFade 1s ease forwards;
+
+}
+
+.release:nth-child(1){
+animation-delay:0.2s;
+}
+
+.release:nth-child(2){
+animation-delay:0.5s;
+}
+
+.release:nth-child(3){
+animation-delay:0.8s;
+}
+
+@keyframes releaseFade{
+
+0%{
+opacity:0;
+transform:translateY(60px);
+}
+
+100%{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header class="hero">
+
+<div class="magic-orb"></div>
+
+<div class="hero-content">
+
+<h1 class="logo">
+ANNAURO
+</h1>
+
+<div class="subtitle">
+ELECTRONIC EMOTIONS
+</div>
+
+<div class="genre">
+TRANCE • MELODIC TECHNO • DEEP HOUSE
+</div>
+
+<div class="bio">
+
+ANNAURO steht für emotionale elektronische Musik
+zwischen Trance, Melodic Techno und Deep House.
+Erstelle meine Songs mit FL Studio 26.2.
+
+Inspiriert von nächtlichen Lichtwelten,
+Festival-Momenten und atmosphärischen Klangreisen
+entstehen Produktionen, die Emotion und Energie
+miteinander verbinden.
+
+Von treibenden Club-Tracks bis zu melodischen
+Soundscapes entwickelt ANNAURO einen eigenen Stil,
+der moderne elektronische Musik mit kreativer
+Leidenschaft vereint.
+
+</div>
+
+</div>
+
+</header>
+
+<section>
+
+<h2 class="section-title">
+FEATURED RELEASES
+</h2>
+
+<div class="release-grid">
+
+<!-- BACKDOOR -->
+
+<div class="release">
+
+<img src="images/backdoor.jpg" alt="Backdoor">
+
+<div class="release-content">
+
+<div class="genre-badge">
+BIG ROOM TECHNO
+</div>
+
+<h3>BACKDOOR</h3>
+
+<audio id="backdoor">
+<source src="music/backdoor.mp3" type="audio/mpeg">
+</audio>
+
+<button
+class="play-btn"
+onclick="toggleTrack('backdoor',this)">
+▶ PLAY
+</button>
+
+</div>
+
+</div>
+
+<!-- SUNDANCE -->
+
+<div class="release">
+
+<img src="images/sundance.jpg" alt="Sundance">
+
+<div class="release-content">
+
+<div class="genre-badge">
+DEEP HOUSE
+</div>
+
+<h3>SUNDANCE</h3>
+
+<audio id="sundance">
+<source src="music/sundance.mp3" type="audio/mpeg">
+</audio>
+
+<button
+class="play-btn"
+onclick="toggleTrack('sundance',this)">
+▶ PLAY
+</button>
+
+</div>
+
+</div>
+
+<!-- BLENDING -->
+
+<div class="release">
+
+<img src="images/blending-lights.jpg"
+alt="Blending Lights">
+
+<div class="release-content">
+
+<div class="genre-badge">
+TRANCE
+</div>
+
+<h3>BLENDING LIGHTS</h3>
+
+<audio id="blending">
+<source src="music/blending-lights.mp3"
+type="audio/mpeg">
+</audio>
+
+<button
+class="play-btn"
+onclick="toggleTrack('blending',this)">
+▶ PLAY
+</button>
+
+</div>
+
+</div>
+
+</div>
+<section id="equipment">
+
+<h2 class="section-title">
+MEIN EQUIPMENT
+</h2>
+
+<div class="bio">
+
+🎹 DAW: FL Studio 26
+
+🎧 Audio Interface: Presonus Studio 24c
+
+🎤 Mikrofon: Rhode NT1A
+
+🔊 Monitore: Nahfeld-Monitoring Presonus Eris 5BT
+
+🎹 Synthesizer: Software & Hardware
+
+🎚️ Mixing & Mastering:
+Professionelle elektronische Musikproduktion
+für Trance, Melodic Techno und Deep House.
+
+</div>
+
+</section>
+
+</section>
+
+<section class="socials">
+
+
+<section class="socials">
+
+<h2 class="section-title">
+FOLLOW ANNAURO
+</h2>
+
+<a href="https://www.tiktok.com/@annauro0"
+target="_blank">
+TikTok @annauro0
+</a>
+
+<a href="https://www.youtube.com/@petersteger7807"
+target="_blank">
+YouTube
+</a>
+<a href="https://newonradio.at"
+target="_blank"
+class="webradio-btn">
+
+📻 WEBRADIO LIVE
+
+</a>
+<section id="kontakt">
+
+<h2 class="section-title">
+KONTAKT
+</h2>
+
+<div class="kontakt-box">
+
+<form
+action="mailto:deine@email.com"
+method="post"
+enctype="text/plain">
+
+<input
+type="text"
+name="Name"
+placeholder="* Name"
+required>
+
+<input
+type="email"
+name="E-Mail"
+placeholder="* E-Mail"
+required>
+
+<input
+type="text"
+name="Betreff"
+placeholder="* Betreff"
+required>
+
+<textarea
+name="Nachricht"
+placeholder="* Nachricht"
+rows="6"
+required></textarea>
+
+<label class="privacy">
+
+<input
+type="checkbox"
+required>
+
+Ich habe die Datenschutzerklärung gelesen und
+stimme der Verarbeitung meiner Angaben zur
+Bearbeitung meiner Anfrage zu.
+
+</label>
+
+<button
+type="submit"
+class="kontakt-btn">
+
+Nachricht senden
+
+</button>
+
+</form>
+
+</div>
+
+</section>
+</section>
+<footer>
+
+© 2026 ANNAURO
+
+<br><br>
+
+TRANCE • MELODIC TECHNO • DEEP HOUSE 
+
+<br><br>
+
+<div class="visitor-counter">
+
+    <div class="counter-emblem">
+        ✦ ANNAURO ✦
+    </div>
+
+    <div class="counter-text">
+        Besucher Nr.
+        <span id="visitorCount">1</span>
+    </div>
+
+</div>
+</footer>
+
+<script>
+
+function toggleTrack(id,button){
+
+const tracks =
+document.querySelectorAll("audio");
+
+const buttons =
+document.querySelectorAll(".play-btn");
+
+tracks.forEach(track=>{
+
+if(track.id!==id){
+
+track.pause();
+track.currentTime=0;
+
+}
+
+});
+
+buttons.forEach(btn=>{
+
+btn.innerHTML="▶ PLAY";
+
+});
+
+const player=
+document.getElementById(id);
+
+if(player.paused){
+
+player.play();
+
+button.innerHTML="⏸ PAUSE";
+
+}else{
+
+player.pause();
+
+button.innerHTML="▶ PLAY";
+
+}
+
+player.onended=function(){
+
+button.innerHTML="▶ PLAY";
+
+};
+
+}
+
+</script>
+<script>
+
+let visitors =
+localStorage.getItem("annauroVisitors");
+
+if(!visitors){
+    visitors = 1;
+}else{
+    visitors = parseInt(visitors) + 1;
+}
+
+localStorage.setItem(
+    "annauroVisitors",
+    visitors
+);
+
+document.getElementById(
+    "visitorCount"
+).innerText = visitors;
+
+</script>
+
+</body>
+</html>
